@@ -567,21 +567,44 @@ function extractJSON(raw) {
   throw new Error('IA retornou resposta em formato inválido. Tente novamente.');
 }
 
-async function callChat(content) {
-  const client = getOpenAiClient();
+const SYSTEM_PROMPT = 'Você é o Agente Avaliador Trino do programa Empresa Inquebrável — combinando rigor analítico (Gates), obsessão pelo cliente (Bezos) e primeiros princípios (Musk). Avalie com frieza, justiça e coragem. Responda SEMPRE com JSON puro e válido, sem markdown, sem texto antes ou depois.';
+
+let deepseek = null;
+function getDeepSeekClient() {
+  if (deepseek) return deepseek;
+  const apiKey = process.env.DEEPSEEK_API_KEY;
+  if (!apiKey) return null;
+  deepseek = new OpenAI({ apiKey, baseURL: 'https://api.deepseek.com' });
+  return deepseek;
+}
+
+async function chatWith(client, model, content) {
   const res = await client.chat.completions.create({
-    model: 'gpt-4o',
+    model,
     messages: [
-      {
-        role: 'system',
-        content: 'Você é o Agente Avaliador Trino do programa Empresa Inquebrável — combinando rigor analítico (Gates), obsessão pelo cliente (Bezos) e primeiros princípios (Musk). Avalie com frieza, justiça e coragem. Responda SEMPRE com JSON puro e válido, sem markdown, sem texto antes ou depois.',
-      },
+      { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content },
     ],
     response_format: { type: 'json_object' },
     max_tokens: 4096,
   });
   return res.choices[0].message.content;
+}
+
+// Usa a OpenAI e, se ela falhar (sem crédito, chave inválida, fora do ar), cai para a DeepSeek.
+async function callChat(content) {
+  let openaiErr = null;
+  if (process.env.OPENAI_API_KEY) {
+    try {
+      return await chatWith(getOpenAiClient(), 'gpt-4o', content);
+    } catch (err) {
+      openaiErr = err;
+      console.warn('[ai] OpenAI falhou, tentando DeepSeek:', err.message);
+    }
+  }
+  const ds = getDeepSeekClient();
+  if (!ds) throw openaiErr || new Error('Configuração ausente: defina OPENAI_API_KEY ou DEEPSEEK_API_KEY');
+  return chatWith(ds, 'deepseek-chat', content);
 }
 
 function buildResult(analysis) {
