@@ -45,31 +45,80 @@ router.post('/manual', requireAdmin, async (req, res) => {
   }
 });
 
-// POST /api/scores/manual-batch — pontuação manual para múltiplos grupos de uma vez
+const MAX_POINTS = 1000;
+
+function parsePoints(value) {
+  const n = Number(value);
+  if (!Number.isInteger(n) || n === 0 || Math.abs(n) > MAX_POINTS) return null;
+  return n;
+}
+
+// POST /api/scores/manual-batch — pontuação manual para vários grupos de uma vez.
+// Aceita { groupIds, points } (mesmo valor para todos) ou { entries: [{ groupId, points }] } (valor por grupo).
 router.post('/manual-batch', requireAdmin, async (req, res) => {
   try {
-    const { groupIds, points, reason, createdBy } = req.body;
+    const { groupIds, points, entries, reason, createdBy } = req.body;
 
-    if (!Array.isArray(groupIds) || groupIds.length === 0) {
-      return res.status(400).json({ error: 'groupIds deve ser um array não vazio' });
+    let list;
+    if (Array.isArray(entries) && entries.length) {
+      list = entries;
+    } else if (Array.isArray(groupIds) && groupIds.length) {
+      list = groupIds.map(groupId => ({ groupId, points }));
+    } else {
+      return res.status(400).json({ error: 'Selecione ao menos um grupo' });
     }
-    const parsedPoints = parseInt(points);
-    if (isNaN(parsedPoints)) {
-      return res.status(400).json({ error: 'points deve ser um número inteiro' });
+
+    const rows = [];
+    for (const item of list) {
+      const p = parsePoints(item.points);
+      if (!item.groupId || p === null) {
+        return res.status(400).json({ error: `Pontos inválidos: use um número inteiro entre -${MAX_POINTS} e ${MAX_POINTS}, diferente de zero` });
+      }
+      rows.push({
+        group_id: item.groupId,
+        points: p,
+        reason: reason?.trim() || 'Pontuação manual',
+        type: 'manual',
+        created_by: createdBy?.trim() || 'Admin',
+      });
     }
 
-    const rows = groupIds.map(groupId => ({
-      group_id: groupId,
-      points: parsedPoints,
-      reason: reason?.trim() || 'Pontuação manual',
-      type: 'manual',
-      created_by: createdBy?.trim() || 'Admin',
-    }));
-
-    const { error } = await supabaseAdmin.from('scores').insert(rows);
+    const { data, error } = await supabaseAdmin.from('scores').insert(rows).select('id');
     if (error) return res.status(500).json({ error: error.message });
 
-    res.status(201).json({ success: true, saved: rows.length });
+    res.status(201).json({ success: true, saved: rows.length, ids: (data || []).map(r => r.id) });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/scores/recent — últimos lançamentos de todos os grupos
+router.get('/recent', requireAdmin, async (req, res) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 20, 1), 200);
+    const { data, error } = await supabaseAdmin
+      .from('scores')
+      .select('id, group_id, points, reason, type, created_by, created_at, ai_analysis, groups(name, color)')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+
+    if (error) return res.status(500).json({ error: error.message });
+    res.json(data.map(({ groups, ...s }) => ({ ...s, groupName: groups?.name, groupColor: groups?.color })));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POST /api/scores/delete-batch — desfaz um lançamento em lote
+router.post('/delete-batch', requireAdmin, async (req, res) => {
+  try {
+    const { ids } = req.body;
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ error: 'ids deve ser um array não vazio' });
+    }
+    const { error } = await supabaseAdmin.from('scores').delete().in('id', ids);
+    if (error) return res.status(500).json({ error: error.message });
+    res.json({ success: true, removed: ids.length });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

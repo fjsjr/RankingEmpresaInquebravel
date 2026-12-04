@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ranking — Workshop Empresa Inquebrável</title>
+  <title>Ranking ao vivo · Empresa Inquebrável</title>
+  <meta name="theme-color" content="#03140c">
+  <link rel="icon" href="/img/icone-ei.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ── Identidade Visual: Workshop Empresa Inquebrável ── */
-    /* Paleta extraída de workshop-inquebravel.lovable.app */
+    /* ── Identidade nova Empresa Inquebrável (mesmos tokens da LP, ISC e Quiz) ── */
     :root {
-      --gold:   #FFD700;
-      --silver: #B8C4D0;
-      --bronze: #CD8B4A;
-      --bg:     #0A0D13;   /* hsl(220 30% 6%) — background do site de referência */
-      --card1:  rgba(255,215,0,0.08);
-      --card2:  rgba(184,196,208,0.06);
-      --card3:  rgba(205,139,74,0.06);
-      --cardn:  rgba(0,220,255,0.04);
-      --accent: #00DCFF;   /* hsl(188 100% 50%) — cyan glow, cor de acento principal */
-      --text:   #F0F4F8;   /* hsl(210 40% 96%) — foreground */
-      --muted:  #7588A3;   /* hsl(215 20% 55%) — muted-foreground */
-      --green:  #23C178;   /* hsl(152 69% 45%) — green-action */
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body:    'Inter', sans-serif;
+      --gold:   #f5c451;
+      --silver: #c9d4ce;
+      --bronze: #d9925a;
+      --bg:     #03140c;
+      --card1:  rgba(245,196,81,0.08);
+      --card2:  rgba(201,212,206,0.06);
+      --card3:  rgba(217,146,90,0.06);
+      --cardn:  #0a2619;
+      --accent: #2fd08a;
+      --text:   #eef7f1;
+      --muted:  #9dbcab;
+      --green:  #2fd08a;
+      --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-body:    "Geist", ui-sans-serif, system-ui, sans-serif;
     }
 
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -51,10 +53,9 @@
       height: 140%;
       top: -20%;
       left: -20%;
-      /* Gradientes do site de referência: cyan (#00DCFF) + blue (#007FFF) + green (#23C178) */
-      background: radial-gradient(ellipse at 50% 0%,   rgba(0,220,255,0.09) 0%, transparent 60%),
-                  radial-gradient(ellipse at 20% 60%,  rgba(0,127,255,0.08) 0%, transparent 55%),
-                  radial-gradient(ellipse at 80% 40%,  rgba(35,193,120,0.06) 0%, transparent 55%);
+      background: radial-gradient(ellipse at 50% 0%,   rgba(18,162,99,0.20) 0%, transparent 60%),
+                  radial-gradient(ellipse at 15% 70%,  rgba(11,92,59,0.35) 0%, transparent 55%),
+                  radial-gradient(ellipse at 85% 40%,  rgba(47,208,138,0.08) 0%, transparent 55%);
       animation: meshMove 12s ease-in-out infinite alternate;
     }
     @keyframes meshMove {
@@ -103,11 +104,10 @@
     .event-title {
       font-family: var(--font-display);
       font-size: clamp(1.8rem, 5vw, 3rem);
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      /* Gradiente cyan → blue → green do site de referência */
-      background: linear-gradient(135deg, #00DCFF 0%, #007FFF 50%, #23C178 100%);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #eef7f1 0%, #eef7f1 45%, #2fd08a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -120,19 +120,22 @@
     }
     .event-subtitle {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
       margin-top: 0.3rem;
     }
     .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(35,193,120,0.10);
-      border: 1px solid rgba(35,193,120,0.30);
-      color: #23C178;
+      background: rgba(47,208,138,0.10);
+      border: 1px solid rgba(47,208,138,0.30);
+      color: var(--accent);
       font-size: 0.7rem;
-      font-weight: 700;
-      font-family: var(--font-display);
+      font-weight: 500;
+      font-family: var(--font-mono);
       letter-spacing: 0.14em;
       padding: 0.3rem 0.9rem;
       border-radius: 999px;
@@ -140,7 +143,7 @@
     }
     .live-dot {
       width: 7px; height: 7px;
-      background: #23C178;
+      background: var(--accent);
       border-radius: 50%;
       animation: livePulse 1.4s ease-in-out infinite;
     }
@@ -169,7 +172,7 @@
       gap: 1rem;
       border-radius: 1rem;
       padding: 1rem 1.25rem;
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
       position: relative;
       overflow: hidden;
       transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1),
@@ -187,17 +190,17 @@
 
     /* Top 3 card backgrounds */
     .rank-card.pos-1 {
-      background: linear-gradient(135deg, rgba(255,215,0,0.12) 0%, rgba(13,15,26,0.95) 60%);
-      border-color: rgba(255,215,0,0.25);
-      box-shadow: 0 0 30px rgba(255,215,0,0.08), inset 0 1px 0 rgba(255,215,0,0.1);
+      background: linear-gradient(135deg, rgba(245,196,81,0.12) 0%, rgba(10,38,25,0.96) 60%);
+      border-color: rgba(245,196,81,0.25);
+      box-shadow: 0 0 30px rgba(245,196,81,0.08), inset 0 1px 0 rgba(245,196,81,0.1);
     }
     .rank-card.pos-2 {
-      background: linear-gradient(135deg, rgba(184,196,208,0.1) 0%, rgba(13,15,26,0.95) 60%);
-      border-color: rgba(184,196,208,0.2);
+      background: linear-gradient(135deg, rgba(201,212,206,0.1) 0%, rgba(10,38,25,0.96) 60%);
+      border-color: rgba(201,212,206,0.2);
     }
     .rank-card.pos-3 {
-      background: linear-gradient(135deg, rgba(205,139,74,0.1) 0%, rgba(13,15,26,0.95) 60%);
-      border-color: rgba(205,139,74,0.2);
+      background: linear-gradient(135deg, rgba(217,146,90,0.1) 0%, rgba(10,38,25,0.96) 60%);
+      border-color: rgba(217,146,90,0.2);
     }
     .rank-card.pos-n {
       background: var(--cardn);
@@ -208,7 +211,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, transparent 40%, rgba(255,215,0,0.06) 50%, transparent 60%);
+      background: linear-gradient(105deg, transparent 40%, rgba(245,196,81,0.06) 50%, transparent 60%);
       background-size: 200%;
       animation: shimmer 3s ease-in-out infinite;
     }
@@ -258,16 +261,16 @@
     .pos-2 .shield { animation: shieldGlow2 2.5s ease-in-out infinite alternate; }
     .pos-3 .shield { animation: shieldGlow3 2.5s ease-in-out infinite alternate; }
     @keyframes shieldGlow1 {
-      from { filter: drop-shadow(0 0 4px rgba(255,215,0,0.4)); }
-      to   { filter: drop-shadow(0 0 12px rgba(255,215,0,0.8)); }
+      from { filter: drop-shadow(0 0 4px rgba(245,196,81,0.4)); }
+      to   { filter: drop-shadow(0 0 12px rgba(245,196,81,0.8)); }
     }
     @keyframes shieldGlow2 {
-      from { filter: drop-shadow(0 0 3px rgba(184,196,208,0.3)); }
-      to   { filter: drop-shadow(0 0 10px rgba(184,196,208,0.7)); }
+      from { filter: drop-shadow(0 0 3px rgba(201,212,206,0.3)); }
+      to   { filter: drop-shadow(0 0 10px rgba(201,212,206,0.7)); }
     }
     @keyframes shieldGlow3 {
-      from { filter: drop-shadow(0 0 3px rgba(205,139,74,0.3)); }
-      to   { filter: drop-shadow(0 0 10px rgba(205,139,74,0.7)); }
+      from { filter: drop-shadow(0 0 3px rgba(217,146,90,0.3)); }
+      to   { filter: drop-shadow(0 0 10px rgba(217,146,90,0.7)); }
     }
 
     /* ── CARD BODY ── */
@@ -312,10 +315,10 @@
       transition: width 0.9s cubic-bezier(0.34, 1.2, 0.64, 1);
       width: 0%;
     }
-    .pos-1 .bar-fill { background: linear-gradient(90deg, #B8860B, #FFD700, #FFF176); }
-    .pos-2 .bar-fill { background: linear-gradient(90deg, #607D8B, #B8C4D0, #ECEFF1); }
-    .pos-3 .bar-fill { background: linear-gradient(90deg, #8B5A00, #CD8B4A, #F5C98A); }
-    .pos-n .bar-fill { background: linear-gradient(90deg, #007FFF, #00DCFF); }
+    .pos-1 .bar-fill, .podium-1 .bar-fill { background: linear-gradient(90deg, #c99a2e, #f5c451); }
+    .pos-2 .bar-fill, .podium-2 .bar-fill { background: linear-gradient(90deg, #8fa39a, #c9d4ce); }
+    .pos-3 .bar-fill, .podium-3 .bar-fill { background: linear-gradient(90deg, #a8663a, #d9925a); }
+    .pos-n .bar-fill { background: linear-gradient(90deg, #12a263, #2fd08a); }
 
     /* ── SCORE ── */
     .score-col {
@@ -333,7 +336,7 @@
     .pos-1 .score-value { color: var(--gold); }
     .pos-2 .score-value { color: var(--silver); }
     .pos-3 .score-value { color: var(--bronze); }
-    .pos-n .score-value { color: #00DCFF; text-shadow: 0 0 10px rgba(0,220,255,0.40); }
+    .pos-n .score-value { color: var(--accent); }
     .score-label {
       font-size: 0.62rem;
       color: var(--muted);
@@ -341,12 +344,12 @@
       letter-spacing: 0.08em;
     }
 
-    /* ── SCORE UPDATE FLASH — cyan glow do site de referência ── */
+    /* ── SCORE UPDATE FLASH ── */
     .rank-card.updated {
       animation: scoreFlash 0.8s ease;
     }
     @keyframes scoreFlash {
-      0%   { box-shadow: 0 0 0 2px rgba(0,220,255,0.8), 0 0 25px rgba(0,220,255,0.3); }
+      0%   { box-shadow: 0 0 0 2px rgba(47,208,138,0.85), 0 0 25px rgba(47,208,138,0.35); }
       100% { box-shadow: none; }
     }
 
@@ -362,8 +365,8 @@
       opacity: 0;
       transition: opacity 0.3s;
     }
-    .pos-change.up   { background: rgba(16,185,129,0.2); color: #34D399; opacity: 1; }
-    .pos-change.down { background: rgba(239,68,68,0.2);  color: #F87171; opacity: 1; }
+    .pos-change.up   { background: rgba(47,208,138,0.18); color: #2fd08a; opacity: 1; }
+    .pos-change.down { background: rgba(242,107,91,0.18); color: #f26b5b; opacity: 1; }
 
     /* ── PÓDIO ── */
     .podium-section {
@@ -393,31 +396,31 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .podium-card:hover { transform: translateY(-4px); }
 
     .podium-1 {
-      background: linear-gradient(160deg, rgba(255,215,0,0.18) 0%, rgba(13,15,26,0.97) 70%);
-      border-color: rgba(255,215,0,0.35);
-      box-shadow: 0 0 40px rgba(255,215,0,0.12), inset 0 1px 0 rgba(255,215,0,0.15);
+      background: linear-gradient(160deg, rgba(245,196,81,0.18) 0%, rgba(10,38,25,0.97) 70%);
+      border-color: rgba(245,196,81,0.35);
+      box-shadow: 0 0 40px rgba(245,196,81,0.12), inset 0 1px 0 rgba(245,196,81,0.15);
     }
     .podium-1::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(105deg, transparent 40%, rgba(255,215,0,0.07) 50%, transparent 60%);
+      background: linear-gradient(105deg, transparent 40%, rgba(245,196,81,0.07) 50%, transparent 60%);
       background-size: 200%;
       animation: shimmer 3s ease-in-out infinite;
     }
     .podium-2 {
-      background: linear-gradient(160deg, rgba(184,196,208,0.12) 0%, rgba(13,15,26,0.97) 70%);
-      border-color: rgba(184,196,208,0.25);
+      background: linear-gradient(160deg, rgba(201,212,206,0.12) 0%, rgba(10,38,25,0.97) 70%);
+      border-color: rgba(201,212,206,0.25);
     }
     .podium-3 {
-      background: linear-gradient(160deg, rgba(205,139,74,0.12) 0%, rgba(13,15,26,0.97) 70%);
-      border-color: rgba(205,139,74,0.25);
+      background: linear-gradient(160deg, rgba(217,146,90,0.12) 0%, rgba(10,38,25,0.97) 70%);
+      border-color: rgba(217,146,90,0.25);
     }
 
     .podium-crown { font-size: 1.6rem; margin-bottom: 0.4rem; }
@@ -480,20 +483,20 @@
       font-weight: 900;
       letter-spacing: 0.05em;
     }
-    .podium-base-1 { background: linear-gradient(135deg, #B8860B, #FFD700); height: 64px; color: #000; font-size: 1.5rem; box-shadow: 0 8px 24px rgba(255,215,0,0.25); }
-    .podium-base-2 { background: linear-gradient(135deg, #607D8B, #B8C4D0); height: 48px; color: #000; font-size: 1.2rem; }
-    .podium-base-3 { background: linear-gradient(135deg, #8B5A00, #CD8B4A); height: 36px; color: #000; font-size: 1.1rem; }
+    .podium-base-1 { background: linear-gradient(135deg, #c99a2e, #f5c451); height: 64px; color: #02110a; font-size: 1.5rem; box-shadow: 0 8px 24px rgba(245,196,81,0.25); }
+    .podium-base-2 { background: linear-gradient(135deg, #8fa39a, #c9d4ce); height: 48px; color: #02110a; font-size: 1.2rem; }
+    .podium-base-3 { background: linear-gradient(135deg, #a8663a, #d9925a); height: 36px; color: #02110a; font-size: 1.1rem; }
 
     /* ── LISTA (4º em diante) ── */
     .list-section { display: flex; flex-direction: column; gap: 0.6rem; }
     .list-divider {
       text-align: center;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
       color: var(--muted);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       margin-bottom: 0.25rem;
-      opacity: 0.6;
     }
 
     /* ── BOTÃO FINALIZAR ── */
@@ -501,19 +504,19 @@
       display: block;
       margin: 2rem auto 0.5rem;
       padding: 0.85rem 2.5rem;
-      background: linear-gradient(135deg, #B8860B, #FFD700, #FFF176);
-      color: #000;
+      background: var(--accent);
+      color: #02110a;
       font-family: var(--font-display);
-      font-weight: 900;
+      font-weight: 700;
       font-size: 1rem;
       letter-spacing: 0.05em;
       border: none;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 0 32px rgba(255,215,0,0.35), 0 4px 16px rgba(0,0,0,0.3);
+      box-shadow: 0 18px 40px -14px rgba(47,208,138,0.45);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-finish:hover { transform: scale(1.05); box-shadow: 0 0 48px rgba(255,215,0,0.55); }
+    .btn-finish:hover { transform: translateY(-1px); filter: brightness(1.07); }
     .btn-finish:active { transform: scale(0.97); }
 
     /* ── FOOTER ── */
@@ -535,7 +538,7 @@
       gap: 0.5rem;
     }
     .toast {
-      background: rgba(30,35,60,0.95);
+      background: rgba(15,51,34,0.95);
       border: 1px solid rgba(255,255,255,0.1);
       backdrop-filter: blur(12px);
       border-radius: 0.6rem;
@@ -568,34 +571,28 @@
 <div class="page">
 
   <header>
-    <!-- Logo oficial Empresa Inquebrável -->
-    <div style="display:flex;justify-content:center;margin-bottom:0.75rem">
-      <img src="https://workshop-inquebravel.lovable.app/assets/logo-ei-B3hWKkiO.png"
-           alt="Empresa Inquebrável"
-           style="height:72px;width:auto;filter:drop-shadow(0 0 16px rgba(0,220,255,0.40));object-fit:contain" />
+    <div style="display:flex;justify-content:center;margin-bottom:1.5rem">
+      <img src="/img/logo-ei-branca.png" alt="Empresa Inquebrável" width="160" height="44" style="height:44px;width:auto" />
     </div>
-    <!-- Badge de edição — replicando o badge do site de referência -->
-    <div style="display:flex;justify-content:center;margin-bottom:0.4rem">
-      <span style="font-family:'Space Grotesk',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#00DCFF;border:1px solid rgba(0,220,255,0.25);padding:0.2rem 0.75rem;border-radius:999px;background:rgba(0,220,255,0.07)">
-        WORKSHOP
-      </span>
+    <div style="display:flex;justify-content:center;margin-bottom:0.75rem">
+      <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)">Workshop</span>
     </div>
     <h1 class="event-title" id="event-title">Empresa Inquebrável</h1>
     <p class="event-subtitle" id="event-subtitle">Ranking ao Vivo</p>
     <div class="live-badge">
       <span class="live-dot"></span>
-      AO VIVO
+      Ao vivo
     </div>
   </header>
 
   <div id="ranking-list"></div>
 
   <button class="btn-finish" id="btn-finish" onclick="finalizarRanking()" style="display:none">
-    🏆 Finalizar Ranking
+    🏆 Finalizar ranking
   </button>
 
   <div class="footer">
-    Atualizado em <span id="last-update">—</span>
+    Atualizado às <span id="last-update">--:--</span>
   </div>
 
 </div>
@@ -709,7 +706,7 @@
 
     // ── LISTA (4º em diante) ───────────────────────────
     const listHTML = rest.length ? `
-      <div class="list-divider">— classificação geral —</div>
+      <div class="list-divider">Classificação geral</div>
       <div class="list-section">
         ${rest.map((g, idx) => {
           const pos       = g.position;
@@ -783,7 +780,7 @@
       originY = (r.top + r.height / 4)  / window.innerHeight;
     }
 
-    const colors = ['#FFD700','#FFF176','#00DCFF','#23C178','#ffffff','#B8860B'];
+    const colors = ['#f5c451','#2fd08a','#12a263','#eef7f1','#ffffff','#c99a2e'];
 
     // Burst central no 1º
     confetti({ particleCount: 180, spread: 90, origin: { x: originX, y: originY }, colors, scalar: 1.2, zIndex: 9999 });
@@ -798,18 +795,18 @@
 
     // Feedback visual no botão
     btn.textContent = '🎉 Parabéns ao 1º lugar!';
-    btn.style.background = 'linear-gradient(135deg,#00DCFF,#23C178)';
+    btn.style.background = '#f5c451';
     btn.disabled = true;
   };
 
   // ─── SHIELD SVG ───────────────────────────────────────
   function shieldSVG(pos, groupColor) {
     const colors = {
-      1: { fill: '#FFD700', stroke: '#B8860B', label: '👑' },
-      2: { fill: '#B8C4D0', stroke: '#607D8B', label: '🥈' },
-      3: { fill: '#CD8B4A', stroke: '#8B5A00', label: '🥉' },
+      1: { fill: '#f5c451', stroke: '#c99a2e', label: '👑' },
+      2: { fill: '#c9d4ce', stroke: '#8fa39a', label: '🥈' },
+      3: { fill: '#d9925a', stroke: '#a8663a', label: '🥉' },
     };
-    const cfg = colors[pos] || { fill: groupColor || '#007FFF', stroke: '#1663CE', label: null };
+    const cfg = colors[pos] || { fill: groupColor || '#2fd08a', stroke: '#12a263', label: null };
 
     const icon = pos <= 3
       ? `<div class="shield-icon">${cfg.label}</div>`
@@ -846,8 +843,7 @@
   // ─── PARTICLES ────────────────────────────────────────
   function spawnParticles() {
     const container = document.getElementById('particles');
-    /* Cores das partículas — paleta do Workshop Empresa Inquebrável */
-    const colors = ['#00DCFF','#007FFF','#23C178','#FFD700','#1663CE'];
+    const colors = ['#2fd08a','#12a263','#0b5c3b','#f5c451','#9dbcab'];
     for (let i = 0; i < 22; i++) {
       const p = document.createElement('div');
       p.className = 'particle';
